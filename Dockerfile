@@ -85,3 +85,7 @@ RUN git clone https://github.com/ChrisColeTech/ComfyUI-GGUF-Loader custom_nodes/
 # ControlNet preprocessors (OpenPose, depth...) - models cached on the network volume
 ENV AUX_ANNOTATOR_CKPTS_PATH=/runpod-volume/models/annotators
 RUN git clone https://github.com/Fannovel16/comfyui_controlnet_aux custom_nodes/comfyui_controlnet_aux && pip install -r custom_nodes/comfyui_controlnet_aux/requirements.txt
+
+
+# OpenPose editor (OEKonva) - draws the edited skeleton
+RUN git clone https://github.com/Endericedragon/comfyui-openpose-editor-konva custom_nodes/comfyui-openpose-editor-konva && (pip install -r custom_nodes/comfyui-openpose-editor-konva/requirements.txt || true)
