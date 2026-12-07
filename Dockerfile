@@ -76,3 +76,7 @@ RUN set -eux; \
     done
 
 CMD ["python", "/workspace/ComfyUI/runpod_handler.py"]
+
+
+# LTX-2.5 (ComfyUI-GGUF-Loader)
+RUN git clone https://github.com/ChrisColeTech/ComfyUI-GGUF-Loader custom_nodes/ComfyUI-GGUF-Loader && (pip install -r custom_nodes/ComfyUI-GGUF-Loader/requirements.txt || true) && pip install --upgrade gguf opencv-python-headless
