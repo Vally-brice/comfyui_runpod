@@ -80,3 +80,8 @@ CMD ["python", "/workspace/ComfyUI/runpod_handler.py"]
 
 # LTX-2.5 (ComfyUI-GGUF-Loader)
 RUN git clone https://github.com/ChrisColeTech/ComfyUI-GGUF-Loader custom_nodes/ComfyUI-GGUF-Loader && (pip install -r custom_nodes/ComfyUI-GGUF-Loader/requirements.txt || true) && pip install --upgrade gguf opencv-python-headless
+
+
+# ControlNet preprocessors (OpenPose, depth...) - models cached on the network volume
+ENV AUX_ANNOTATOR_CKPTS_PATH=/runpod-volume/models/annotators
+RUN git clone https://github.com/Fannovel16/comfyui_controlnet_aux custom_nodes/comfyui_controlnet_aux && pip install -r custom_nodes/comfyui_controlnet_aux/requirements.txt
