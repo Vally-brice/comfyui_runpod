@@ -89,3 +89,6 @@ RUN git clone https://github.com/Fannovel16/comfyui_controlnet_aux custom_nodes/
 
 # OpenPose editor (OEKonva) - draws the edited skeleton
 RUN git clone https://github.com/Endericedragon/comfyui-openpose-editor-konva custom_nodes/comfyui-openpose-editor-konva && (pip install -r custom_nodes/comfyui-openpose-editor-konva/requirements.txt || true)
+
+# Face swap ReActor - visages identiques (Elena / Marc) - modeles inclus dans l'image
+RUN git clone --depth=1 https://github.com/Gourieff/ComfyUI-ReActor custom_nodes/ComfyUI-ReActor && pip install -r custom_nodes/ComfyUI-ReActor/requirements.txt && pip install onnxruntime-gpu && mkdir -p models/insightface/models models/facerestore_models && wget -q -O models/insightface/inswapper_128.onnx https://huggingface.co/datasets/Gourieff/ReActor/resolve/main/models/inswapper_128.onnx && wget -q -O models/facerestore_models/GFPGANv1.4.pth https://huggingface.co/datasets/Gourieff/ReActor/resolve/main/models/facerestore_models/GFPGANv1.4.pth
